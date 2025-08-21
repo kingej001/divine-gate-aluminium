@@ -1,0 +1,94 @@
+/* ==========  HERO SECTION  ========== */
+.hero {
+  /* Layout */
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 80vh;         /* fills most of the viewport */
+  padding: 0 1rem;
+  padding-top: 6rem;       /* space for fixed header */
+  width: 97%;
+
+  /* Background */
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;           /* keeps text white */
+  overflow: hidden;         /* hides overlay spill-out */
+}
+
+/* Dark translucent film so white text is readable */
+.hero__shade {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+/* Houses title + buttons; keeps them above the shade */
+.hero__content {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 5vw + 1rem, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+}
+
+/* ==========  BUTTONS  ========== */
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  user-select: none;
+}
+
+/* White “ghost” button */
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.95);
+  color: #003449;
+}
+
+.btn--ghost:hover {
+  background: #ffffff;
+}
+
+/* Teal solid button */
+.btn--primary {
+  background: #005a73;
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background: #004357;
+}
+
+.arrow {
+  display: inline-block;
+  transform: translateY(-1px);
+}
+
+/* ==========  SMALL SCREENS  ========== */
+@media (max-width: 480px) {
+  .hero {
+    min-height: 60vh;
+    padding-top: 4rem; /* ensures headline isn't glued to notch */
+  }
+}
